@@ -1,0 +1,836 @@
+{
+  "version": "seasonal-config-2026.1",
+  "note": "Provenance de chaque valeur : backend/ml/scoring/CONCEPTION.md §6.3. 'hypothesis' = à recalibrer sur données réelles.",
+  "params": {
+    "dscr_min": 1.25,
+    "max_debt_service_ratio": 0.4,
+    "default_annual_rate": 0.257,
+    "income_shock": 0.2,
+    "sector_shock_high_season": 0.4,
+    "payment_floor_share": 0.25,
+    "smoothing_reserve_share": 0.1,
+    "default_days": 30,
+    "ladder_tolerance_days": 7,
+    "ladder_dt": [
+      300,
+      700,
+      1500,
+      3000
+    ],
+    "student_ladder_dt": [
+      50,
+      100,
+      200
+    ],
+    "smig_monthly_millimes": 554736,
+    "event_horizon_days": 150,
+    "savings_nudge_days": 120,
+    "post_event_watch_days": 90,
+    "seasonal_schedule_min_cv": 0.4,
+    "seasonal_schedule_note": "Échéancier saisonnier seulement si le profil l'autorise (seasonal_schedule) ET si la capacité varie (CV ≥ seuil). Choix validé sur le panel synthétique (habillement : −5 % sinon) ; à recalibrer sur données réelles.",
+    "seasonal_stability_weight": 1.0,
+    "seasonal_stability_note": "Stabilité = brute + poids × (saisonnière − brute). Panel synthétique : poids 1,0 meilleur en AUC (0,899 contre 0,889) et en écart de défaut entre profils saisonniers et plats (5,2 contre 6,0 points). À recalibrer sur données réelles.",
+    "pd_by_band": null,
+    "pd_validated": false,
+    "pd_note": "Probabilité de défaut par bande. Reste null tant que le pipeline ml/scoring/training/recalibrate.py n'a pas rendu GO sur données réelles ET que le comité n'a pas validé (pd_validated = true)."
+  },
+  "calendars": {
+    "artisanat_tourisme": {
+      "label": "Artisanat / tourisme",
+      "income": [
+        0.6,
+        0.6,
+        0.79,
+        0.99,
+        1.09,
+        1.29,
+        1.56,
+        1.8,
+        1.19,
+        0.89,
+        0.6,
+        0.6
+      ],
+      "business": [
+        0.8,
+        0.9,
+        1.2,
+        1.4,
+        1.3,
+        1.1,
+        1.0,
+        0.9,
+        0.9,
+        0.9,
+        0.8,
+        0.8
+      ],
+      "provenance": "juillet/août : BCT-ONTT 2023 (13 % / 15 % des recettes) ; reste : hypothesis"
+    },
+    "commerce_habillement": {
+      "label": "Commerce habillement",
+      "income": [
+        1.1,
+        1.2,
+        0.9,
+        0.9,
+        0.9,
+        1.0,
+        1.0,
+        1.2,
+        1.2,
+        0.9,
+        0.8,
+        0.9
+      ],
+      "business": [
+        1.2,
+        0.9,
+        0.9,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.0,
+        0.9,
+        0.9,
+        1.0,
+        1.0
+      ],
+      "provenance": "soldes 29 janvier / 7 août (ministère du Commerce) ; amplitudes : hypothesis",
+      "seasonal_schedule": false
+    },
+    "commerce_general": {
+      "label": "Commerce général",
+      "income": [
+        1.0,
+        1.0,
+        1.0,
+        0.95,
+        0.95,
+        1.0,
+        1.05,
+        1.05,
+        1.05,
+        1.0,
+        0.95,
+        1.0
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "hypothesis (faible saisonnalité ; Ramadan/Aïd via la couche hégire)",
+      "seasonal_schedule": false
+    },
+    "librairie_fournitures": {
+      "label": "Librairie / fournitures",
+      "income": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1.0,
+        1.6,
+        2.4,
+        1.0,
+        0.6,
+        0.6
+      ],
+      "business": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1.0,
+        1.5,
+        1.8,
+        1.5,
+        0.8,
+        0.8,
+        0.7,
+        0.7
+      ],
+      "provenance": "rentrée de septembre (ODC 2026) ; amplitudes : hypothesis"
+    },
+    "sante": {
+      "label": "Santé (infirmier, laboratoire, pharmacie)",
+      "income": [
+        1.3,
+        1.3,
+        1.0,
+        0.9,
+        0.85,
+        0.8,
+        0.75,
+        0.75,
+        0.85,
+        1.0,
+        1.2,
+        1.3
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "pic de grippe décembre–février (programme national) ; amplitudes : hypothesis"
+    },
+    "oleiculture": {
+      "label": "Oléiculture",
+      "income": [
+        1.7,
+        1.4,
+        1.0,
+        0.6,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.6,
+        0.8,
+        1.6,
+        2.3
+      ],
+      "business": [
+        1.3,
+        1.1,
+        1.0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.9,
+        1.2,
+        1.3,
+        1.2
+      ],
+      "provenance": "campagne 4 novembre → 31 mars (Sfax 2026-2027) ; amplitudes : hypothesis"
+    },
+    "phoeniciculture": {
+      "label": "Phœniciculture (dattes)",
+      "income": [
+        1.2,
+        0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.8,
+        1.6,
+        2.0,
+        2.0
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "récolte dès octobre (Kébili) ; amplitudes : hypothesis"
+    },
+    "alimentation_patisserie": {
+      "label": "Alimentation / pâtisserie",
+      "income": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "Ramadan et Aïd via la couche hégire (hypothesis)"
+    },
+    "elevage_ovin": {
+      "label": "Élevage ovin",
+      "income": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "Aïd el-Adha via la couche hégire (hypothesis)"
+    },
+    "salarie": {
+      "label": "Salarié",
+      "income": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "salaire mensuel fixe"
+    },
+    "etudiant": {
+      "label": "Étudiant",
+      "income": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.9,
+        1.6,
+        1.6,
+        0.9,
+        0.9,
+        1.1,
+        1.0
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "household": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.1,
+        0.9,
+        0.7,
+        0.7,
+        1.6,
+        1.2,
+        0.9,
+        0.9
+      ],
+      "provenance": "jobs d'été, bourse ; rentrée : hypothesis",
+      "seasonal_schedule": false
+    },
+    "sans_emploi": {
+      "label": "Sans emploi",
+      "income": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "business": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "aucun revenu admissible pour la capacité",
+      "seasonal_schedule": false
+    }
+  },
+  "household": {
+    "label": "Dépenses du ménage (été, rentrée)",
+    "values": [
+      1.0,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      1.0,
+      1.15,
+      1.15,
+      1.3,
+      0.9,
+      0.85,
+      0.85
+    ],
+    "provenance": "hypothesis ; rentrée 300–500 DT/élève (ODC 2026) en dépense ponctuelle si le nombre d'enfants est connu"
+  },
+  "sector_aliases": {
+    "artisanat": "artisanat_tourisme",
+    "artisan": "artisanat_tourisme",
+    "artisane": "artisanat_tourisme",
+    "tourisme": "artisanat_tourisme",
+    "poterie": "artisanat_tourisme",
+    "habillement": "commerce_habillement",
+    "pret-a-porter": "commerce_habillement",
+    "couture": "commerce_habillement",
+    "couturiere": "commerce_habillement",
+    "textile": "commerce_habillement",
+    "commerce": "commerce_general",
+    "commercant": "commerce_general",
+    "epicerie": "commerce_general",
+    "librairie": "librairie_fournitures",
+    "fournitures": "librairie_fournitures",
+    "papeterie": "librairie_fournitures",
+    "sante": "sante",
+    "infirmier": "sante",
+    "infirmiere": "sante",
+    "laboratoire": "sante",
+    "pharmacie": "sante",
+    "olive": "oleiculture",
+    "olives": "oleiculture",
+    "oleiculture": "oleiculture",
+    "agriculture": "oleiculture",
+    "agriculteur": "oleiculture",
+    "dattes": "phoeniciculture",
+    "phoeniciculture": "phoeniciculture",
+    "patisserie": "alimentation_patisserie",
+    "alimentation": "alimentation_patisserie",
+    "boulangerie": "alimentation_patisserie",
+    "elevage": "elevage_ovin",
+    "eleveur": "elevage_ovin",
+    "mouton": "elevage_ovin",
+    "boucherie": "elevage_ovin",
+    "boucher": "elevage_ovin",
+    "salarie": "SALARIE",
+    "salariee": "SALARIE",
+    "employe": "SALARIE",
+    "fonctionnaire": "SALARIE",
+    "etudiant": "ETUDIANT",
+    "etudiante": "ETUDIANT",
+    "sans emploi": "SANS_EMPLOI",
+    "chomeur": "SANS_EMPLOI",
+    "chomage": "SANS_EMPLOI"
+  },
+  "hijri": {
+    "2024": {
+      "ramadan": {
+        "start": "2024-03-11",
+        "end": "2024-04-09",
+        "status": "official"
+      },
+      "aid_fitr": {
+        "date": "2024-04-10",
+        "status": "official"
+      },
+      "aid_adha": {
+        "date": "2024-06-16",
+        "status": "official"
+      }
+    },
+    "2025": {
+      "ramadan": {
+        "start": "2025-03-01",
+        "end": "2025-03-30",
+        "status": "official"
+      },
+      "aid_fitr": {
+        "date": "2025-03-31",
+        "status": "official"
+      },
+      "aid_adha": {
+        "date": "2025-06-06",
+        "status": "official"
+      }
+    },
+    "2026": {
+      "ramadan": {
+        "start": "2026-02-18",
+        "end": "2026-03-19",
+        "status": "astronomical"
+      },
+      "aid_fitr": {
+        "date": "2026-03-20",
+        "status": "astronomical"
+      },
+      "aid_adha": {
+        "date": "2026-05-27",
+        "status": "official"
+      }
+    },
+    "2027": {
+      "ramadan": {
+        "start": "2027-02-08",
+        "end": "2027-03-09",
+        "status": "astronomical"
+      },
+      "aid_fitr": {
+        "date": "2027-03-10",
+        "status": "astronomical"
+      },
+      "aid_adha": {
+        "date": "2027-05-17",
+        "status": "astronomical"
+      }
+    },
+    "2028": {
+      "ramadan": {
+        "start": "2028-01-28",
+        "end": "2028-02-26",
+        "status": "astronomical"
+      },
+      "aid_fitr": {
+        "date": "2028-02-27",
+        "status": "astronomical"
+      },
+      "aid_adha": {
+        "date": "2028-05-05",
+        "status": "astronomical"
+      }
+    }
+  },
+  "hijri_effects": [
+    {
+      "event": "ramadan",
+      "window": "during",
+      "side": "household",
+      "applies_to": [
+        "*"
+      ],
+      "multiplier": 1.1,
+      "provenance": "INC 2026 (+30–35 % alimentaire) × INS (≈ 30 % du budget)"
+    },
+    {
+      "event": "ramadan",
+      "window": "during",
+      "side": "income",
+      "applies_to": [
+        "alimentation_patisserie"
+      ],
+      "multiplier": 1.5,
+      "provenance": "hypothesis"
+    },
+    {
+      "event": "ramadan",
+      "window": "during",
+      "side": "business",
+      "applies_to": [
+        "alimentation_patisserie"
+      ],
+      "multiplier": 1.3,
+      "provenance": "hypothesis"
+    },
+    {
+      "event": "aid_fitr",
+      "window": "before",
+      "days": 21,
+      "side": "income",
+      "applies_to": [
+        "commerce_habillement"
+      ],
+      "multiplier": 1.4,
+      "provenance": "hypothesis"
+    },
+    {
+      "event": "aid_fitr",
+      "window": "before",
+      "days": 21,
+      "side": "household",
+      "applies_to": [
+        "*"
+      ],
+      "multiplier": 1.1,
+      "provenance": "hypothesis"
+    },
+    {
+      "event": "aid_adha",
+      "window": "before",
+      "days": 42,
+      "side": "income",
+      "applies_to": [
+        "elevage_ovin"
+      ],
+      "multiplier": 10.0,
+      "provenance": "hypothesis calibrée pour ≈ 42 % du revenu annuel des engraisseurs dans les 42 jours avant l'Aïd (cible 40–60 %)"
+    },
+    {
+      "event": "aid_adha",
+      "window": "before",
+      "days": 42,
+      "side": "business",
+      "applies_to": [
+        "elevage_ovin"
+      ],
+      "multiplier": 1.5,
+      "provenance": "hypothesis"
+    }
+  ],
+  "one_off_expenses": {
+    "aid_adha_sheep_millimes": 1500000,
+    "aid_adha_sheep_range_dt": [
+      1300,
+      1700
+    ],
+    "school_start_per_pupil_millimes": 400000,
+    "school_start_range_dt": [
+      300,
+      500
+    ],
+    "provenance": "mouton : GIVLait / presse 2026 ; rentrée : ODC 2026"
+  },
+  "events": {
+    "ramadan": {
+      "label": "Ramadan",
+      "kind": "hijri",
+      "beneficiaries": [
+        "alimentation_patisserie",
+        "commerce_general"
+      ],
+      "lead_days": 42,
+      "burdened_actions": [
+        "SAVINGS_NUDGE",
+        "PROTECTION_ALERT",
+        "ADAPTED_PRODUCT",
+        "POST_EVENT_WATCH"
+      ]
+    },
+    "aid_fitr": {
+      "label": "Aïd el-Fitr",
+      "kind": "hijri",
+      "beneficiaries": [
+        "commerce_habillement"
+      ],
+      "lead_days": 42,
+      "burdened_actions": [
+        "PROTECTION_ALERT",
+        "POST_EVENT_WATCH"
+      ]
+    },
+    "aid_adha": {
+      "label": "Aïd el-Adha",
+      "kind": "hijri",
+      "beneficiaries": [
+        "elevage_ovin"
+      ],
+      "lead_days": 56,
+      "burdened_actions": [
+        "SAVINGS_NUDGE",
+        "PROTECTION_ALERT",
+        "POST_EVENT_WATCH"
+      ]
+    },
+    "rentree": {
+      "label": "Rentrée scolaire",
+      "kind": "fixed",
+      "start": "09-01",
+      "end": "09-30",
+      "beneficiaries": [
+        "librairie_fournitures"
+      ],
+      "window": [
+        "07-01",
+        "08-25"
+      ],
+      "burdened_profiles": [
+        "SALARIE",
+        "ETUDIANT"
+      ],
+      "burdened_actions": [
+        "SAVINGS_NUDGE",
+        "ADAPTED_PRODUCT",
+        "PROTECTION_ALERT"
+      ]
+    },
+    "ete": {
+      "label": "Saison estivale (tourisme, mariages)",
+      "kind": "fixed",
+      "start": "06-01",
+      "end": "08-31",
+      "beneficiaries": [
+        "artisanat_tourisme"
+      ],
+      "window": [
+        "04-01",
+        "05-31"
+      ],
+      "burdened_profiles": [],
+      "burdened_actions": []
+    },
+    "soldes_hiver": {
+      "label": "Soldes d'hiver",
+      "kind": "dated",
+      "dates": {
+        "2026": "2026-01-29",
+        "2027": "2027-01-28"
+      },
+      "duration_days": 56,
+      "beneficiaries": [
+        "commerce_habillement"
+      ],
+      "lead_days": 42,
+      "burdened_profiles": [],
+      "burdened_actions": []
+    },
+    "soldes_ete": {
+      "label": "Soldes d'été",
+      "kind": "dated",
+      "dates": {
+        "2026": "2026-08-07",
+        "2027": "2027-08-06"
+      },
+      "duration_days": 42,
+      "beneficiaries": [
+        "commerce_habillement"
+      ],
+      "lead_days": 42,
+      "burdened_profiles": [],
+      "burdened_actions": []
+    },
+    "olives": {
+      "label": "Récolte des olives",
+      "kind": "fixed",
+      "start": "11-04",
+      "end": "03-31",
+      "beneficiaries": [
+        "oleiculture"
+      ],
+      "window": [
+        "10-01",
+        "11-03"
+      ],
+      "burdened_profiles": [],
+      "burdened_actions": []
+    },
+    "dattes": {
+      "label": "Récolte des dattes",
+      "kind": "fixed",
+      "start": "10-01",
+      "end": "12-31",
+      "beneficiaries": [
+        "phoeniciculture"
+      ],
+      "window": [
+        "09-01",
+        "09-30"
+      ],
+      "burdened_profiles": [],
+      "burdened_actions": []
+    },
+    "grippe": {
+      "label": "Pic de grippe saisonnière",
+      "kind": "fixed",
+      "start": "12-01",
+      "end": "02-28",
+      "beneficiaries": [
+        "sante"
+      ],
+      "window": [
+        "10-01",
+        "11-30"
+      ],
+      "burdened_profiles": [],
+      "burdened_actions": []
+    }
+  },
+  "events_note": "Soldes 2027 = estimation (jeudi de fin janvier / début août) ; date officielle fixée chaque année par le ministère du Commerce (loi 98-40). Hijri : Mufti de la République.",
+  "macro": {
+    "inflation": {
+      "2024": 0.07,
+      "2025": 0.053,
+      "2026": 0.055
+    },
+    "provenance": "INS : 7,0 % (2024), 5,3 % (2025) ; 2026 ≈ 5,0–5,6 % en glissement (INS), FMI 6,1 %"
+  },
+  "hijri_note": "official = annonce du Mufti de la République ; astronomical = Cité des sciences de Tunis / calcul astronomique (2027 : Ramadan le 8 février, Aïd el-Fitr le 10 mars) ; computed = calendrier hégirien arithmétique (±2 jours) pour les années non configurées."
+}

@@ -1,0 +1,55 @@
+{
+  "disclaimer": "SYNTHETIC DATA ONLY.",
+  "loan": "1,5 mois de revenu sur 12 mois à 25,7 %",
+  "start": "2026-04-15",
+  "by_profile": {
+    "artisanat_tourisme": {
+      "calendar": "Artisanat / tourisme",
+      "annual_model_comfortable": 1540,
+      "fixed_installment_uncovered_some_month": 1001,
+      "share_trapped": 0.65,
+      "seasonal_schedule_covers_trapped": 948,
+      "share_rescued_by_seasonal_schedule": 0.9471
+    },
+    "oleiculture": {
+      "calendar": "Oléiculture",
+      "annual_model_comfortable": 1540,
+      "fixed_installment_uncovered_some_month": 1283,
+      "share_trapped": 0.8331,
+      "seasonal_schedule_covers_trapped": 349,
+      "share_rescued_by_seasonal_schedule": 0.272
+    },
+    "sante": {
+      "calendar": "Santé (infirmier, laboratoire, pharmacie)",
+      "annual_model_comfortable": 1540,
+      "fixed_installment_uncovered_some_month": 573,
+      "share_trapped": 0.3721,
+      "seasonal_schedule_covers_trapped": 429,
+      "share_rescued_by_seasonal_schedule": 0.7487
+    },
+    "commerce_habillement": {
+      "calendar": "Commerce habillement",
+      "annual_model_comfortable": 1540,
+      "fixed_installment_uncovered_some_month": 137,
+      "share_trapped": 0.089,
+      "seasonal_schedule_covers_trapped": 72,
+      "share_rescued_by_seasonal_schedule": 0.5255
+    },
+    "elevage_ovin": {
+      "calendar": "Élevage ovin",
+      "annual_model_comfortable": 1540,
+      "fixed_installment_uncovered_some_month": 1411,
+      "share_trapped": 0.9162,
+      "seasonal_schedule_covers_trapped": 486,
+      "share_rescued_by_seasonal_schedule": 0.3444
+    },
+    "salarie": {
+      "calendar": "Salarié",
+      "annual_model_comfortable": 1540,
+      "fixed_installment_uncovered_some_month": 0,
+      "share_trapped": 0.0,
+      "seasonal_schedule_covers_trapped": 0,
+      "share_rescued_by_seasonal_schedule": null
+    }
+  }
+}

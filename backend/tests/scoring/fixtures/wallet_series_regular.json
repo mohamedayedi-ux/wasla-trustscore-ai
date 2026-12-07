@@ -1,0 +1,153 @@
+{
+ "user_id": "10000000-0000-4000-8000-000000000001",
+ "generated_at": "2026-12-05T10:00:00Z",
+ "source": "fixture",
+ "is_mock": true,
+ "_note": "CONTRACT FIXTURE (fictitious): 24 regular months Dec 2024 - Nov 2026.",
+ "months": [
+  {
+   "month": "2024-12",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-01",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-02",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-03",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-04",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-05",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-06",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-07",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-08",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-09",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-10",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-11",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2025-12",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-01",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-02",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-03",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-04",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-05",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-06",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-07",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-08",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-09",
+   "status": "COMPLETE",
+   "income_millimes": 1500000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-10",
+   "status": "COMPLETE",
+   "income_millimes": 1520000,
+   "transaction_count": 4
+  },
+  {
+   "month": "2026-11",
+   "status": "COMPLETE",
+   "income_millimes": 1540000,
+   "transaction_count": 4
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "user_id": "10000000-0000-4000-8000-000000000001",
+ "generated_at": "2026-12-05T10:00:00Z",
+ "source": "fixture",
+ "is_mock": true,
+ "_note": "CONTRACT FIXTURE (fictitious). Shape expected from module_gateway.get_monthly_income_series.",
+ "months": [
+  {
+   "month": "2025-10",
+   "status": "COMPLETE",
+   "income_millimes": 1958000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2025-11",
+   "status": "COMPLETE",
+   "income_millimes": 1320000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2025-12",
+   "status": "COMPLETE",
+   "income_millimes": 1320000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-01",
+   "status": "COMPLETE",
+   "income_millimes": 1320000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-02",
+   "status": "COMPLETE",
+   "income_millimes": 1320000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-03",
+   "status": "COMPLETE",
+   "income_millimes": 1738000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-04",
+   "status": "COMPLETE",
+   "income_millimes": 2177999,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-05",
+   "status": "COMPLETE",
+   "income_millimes": 2398000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-06",
+   "status": "COMPLETE",
+   "income_millimes": 2838000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-07",
+   "status": "COMPLETE",
+   "income_millimes": 3431999,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-08",
+   "status": "COMPLETE",
+   "income_millimes": 3960000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-09",
+   "status": "COMPLETE",
+   "income_millimes": 2618000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-10",
+   "status": "COMPLETE",
+   "income_millimes": 1958000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-11",
+   "status": "COMPLETE",
+   "income_millimes": 1320000,
+   "transaction_count": 8
+  },
+  {
+   "month": "2026-12",
+   "status": "IN_PROGRESS",
+   "income_millimes": 310000,
+   "transaction_count": 2
+  }
+ ]
+}

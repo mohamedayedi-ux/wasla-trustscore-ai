@@ -1,0 +1,358 @@
+{
+  "disclaimer": "SYNTHETIC DATA ONLY — documented hypotheses, Tunisian references where available.",
+  "clients": 4900,
+  "cohorts": {
+    "train": 4900,
+    "test": 4900
+  },
+  "fixed_vs_seasonal_schedule": {
+    "artisanat_tourisme": {
+      "loans": 1400,
+      "default_fixed": 0.4371,
+      "default_seasonal": 0.3643,
+      "relative_reduction": 0.1667
+    },
+    "oleiculture": {
+      "loans": 1400,
+      "default_fixed": 0.4843,
+      "default_seasonal": 0.4186,
+      "relative_reduction": 0.1357
+    },
+    "sante": {
+      "loans": 1400,
+      "default_fixed": 0.3421,
+      "default_seasonal": 0.3129,
+      "relative_reduction": 0.0856
+    },
+    "commerce_habillement": {
+      "loans": 1400,
+      "default_fixed": 0.2943,
+      "default_seasonal": 0.2943,
+      "relative_reduction": 0.0
+    },
+    "elevage_ovin": {
+      "loans": 1400,
+      "default_fixed": 0.3421,
+      "default_seasonal": 0.3043,
+      "relative_reduction": 0.1106
+    },
+    "salarie": {
+      "loans": 1400,
+      "default_fixed": 0.1614,
+      "default_seasonal": 0.1464,
+      "relative_reduction": 0.0929
+    },
+    "etudiant": {
+      "loans": 1400,
+      "default_fixed": 0.0514,
+      "default_seasonal": 0.0514,
+      "relative_reduction": 0.0
+    }
+  },
+  "approved_portfolio": {
+    "artisanat_tourisme": {
+      "approved_share": 0.6007,
+      "default_fixed": 0.1641,
+      "default_seasonal": 0.1034
+    },
+    "oleiculture": {
+      "approved_share": 0.5079,
+      "default_fixed": 0.1195,
+      "default_seasonal": 0.0788
+    },
+    "sante": {
+      "approved_share": 0.6721,
+      "default_fixed": 0.0935,
+      "default_seasonal": 0.0765
+    },
+    "commerce_habillement": {
+      "approved_share": 0.72,
+      "default_fixed": 0.0893,
+      "default_seasonal": 0.0893
+    },
+    "elevage_ovin": {
+      "approved_share": 0.4793,
+      "default_fixed": 0.0194,
+      "default_seasonal": 0.0164
+    },
+    "salarie": {
+      "approved_share": 0.9393,
+      "default_fixed": 0.1148,
+      "default_seasonal": 0.1019
+    },
+    "etudiant": {
+      "approved_share": 0.615,
+      "default_fixed": 0.0128,
+      "default_seasonal": 0.0128
+    }
+  },
+  "stability_measure": {
+    "status_quo_fixed_annuity": {
+      "auc_score_raw_stability": 0.8925,
+      "auc_score_seasonal_stability": 0.899
+    },
+    "v3_seasonal_schedule": {
+      "auc_score_raw_stability": 0.8925,
+      "auc_score_seasonal_stability": 0.904,
+      "calibration_raw_stability": {
+        "0-60": {
+          "seasonal": {
+            "n": 1769,
+            "default_rate": 0.6241
+          },
+          "flat": {
+            "n": 493,
+            "default_rate": 0.1481
+          }
+        },
+        "60-70": {
+          "seasonal": {
+            "n": 433,
+            "default_rate": 0.1432
+          },
+          "flat": {
+            "n": 301,
+            "default_rate": 0.1329
+          }
+        },
+        "70-80": {
+          "seasonal": {
+            "n": 782,
+            "default_rate": 0.0269
+          },
+          "flat": {
+            "n": 176,
+            "default_rate": 0.1761
+          }
+        },
+        "80-100": {
+          "seasonal": {
+            "n": 516,
+            "default_rate": 0.0155
+          },
+          "flat": {
+            "n": 430,
+            "default_rate": 0.0209
+          }
+        }
+      },
+      "calibration_seasonal_stability": {
+        "0-60": {
+          "seasonal": {
+            "n": 1443,
+            "default_rate": 0.7193
+          },
+          "flat": {
+            "n": 331,
+            "default_rate": 0.2175
+          }
+        },
+        "60-70": {
+          "seasonal": {
+            "n": 458,
+            "default_rate": 0.2314
+          },
+          "flat": {
+            "n": 359,
+            "default_rate": 0.1114
+          }
+        },
+        "70-80": {
+          "seasonal": {
+            "n": 632,
+            "default_rate": 0.0538
+          },
+          "flat": {
+            "n": 280,
+            "default_rate": 0.1143
+          }
+        },
+        "80-100": {
+          "seasonal": {
+            "n": 967,
+            "default_rate": 0.0176
+          },
+          "flat": {
+            "n": 430,
+            "default_rate": 0.0209
+          }
+        }
+      }
+    },
+    "mean_score": {
+      "raw": {
+        "seasonal": 56.9,
+        "flat": 67.43
+      },
+      "seasonal": {
+        "seasonal": 63.88,
+        "flat": 70.23
+      }
+    }
+  },
+  "calibration_from_series": {
+    "seasonal_indices": {
+      "artisanat_tourisme": {
+        "estimated": [
+          0.598,
+          0.595,
+          0.793,
+          1.012,
+          1.101,
+          1.294,
+          1.574,
+          1.811,
+          1.183,
+          0.875,
+          0.584,
+          0.581
+        ],
+        "configured": [
+          0.6,
+          0.6,
+          0.79,
+          0.99,
+          1.09,
+          1.29,
+          1.56,
+          1.8,
+          1.19,
+          0.89,
+          0.6,
+          0.6
+        ],
+        "mean_abs_error": 0.011
+      },
+      "oleiculture": {
+        "estimated": [
+          1.745,
+          1.418,
+          1.038,
+          0.602,
+          0.498,
+          0.485,
+          0.492,
+          0.493,
+          0.595,
+          0.794,
+          1.58,
+          2.259
+        ],
+        "configured": [
+          1.7,
+          1.4,
+          1.0,
+          0.6,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.6,
+          0.8,
+          1.6,
+          2.3
+        ],
+        "mean_abs_error": 0.017
+      },
+      "sante": {
+        "estimated": [
+          1.322,
+          1.304,
+          1.023,
+          0.911,
+          0.863,
+          0.801,
+          0.752,
+          0.741,
+          0.856,
+          0.99,
+          1.179,
+          1.257
+        ],
+        "configured": [
+          1.3,
+          1.3,
+          1.0,
+          0.9,
+          0.85,
+          0.8,
+          0.75,
+          0.75,
+          0.85,
+          1.0,
+          1.2,
+          1.3
+        ],
+        "mean_abs_error": 0.014
+      },
+      "commerce_habillement": {
+        "estimated": [
+          1.096,
+          1.212,
+          1.12,
+          0.888,
+          0.89,
+          0.974,
+          0.979,
+          1.172,
+          1.174,
+          0.867,
+          0.765,
+          0.862
+        ],
+        "configured": [
+          1.1,
+          1.2,
+          0.9,
+          0.9,
+          0.9,
+          1.0,
+          1.0,
+          1.2,
+          1.2,
+          0.9,
+          0.8,
+          0.9
+        ],
+        "mean_abs_error": 0.039
+      }
+    },
+    "ramadan_household_multiplier": {
+      "estimated": 1.173,
+      "configured_ramadan_alone": 1.1,
+      "configured_with_aid_fitr_overlap": 1.177,
+      "note": "La préparation de l'Aïd el-Fitr (×1,10 sur 21 jours) chevauche la fin du Ramadan."
+    }
+  },
+  "out_of_time": {
+    "train_cohort": "observation 2024 → prêt 2025",
+    "test_cohort": "observation 2025 → prêt 2026",
+    "auc_logistic_oot": 0.9389,
+    "auc_expert_grid_oot": 0.904,
+    "outcome": "défaut avec l'échéancier saisonnier v3",
+    "default_rate_train": 0.2655,
+    "default_rate_test": 0.2751
+  },
+  "monitoring_train_vs_test": {
+    "indicators": [
+      {
+        "name": "score_psi",
+        "value": 0.0061,
+        "level": "STABLE"
+      },
+      {
+        "name": "csi_cashflow_margin",
+        "value": 0.0023,
+        "level": "STABLE"
+      },
+      {
+        "name": "csi_income_stability",
+        "value": 0.0014,
+        "level": "STABLE"
+      }
+    ],
+    "overall": "STABLE",
+    "action": "Aucune action."
+  },
+  "generated_at": "2026-12-05T16:02:54+00:00"
+}

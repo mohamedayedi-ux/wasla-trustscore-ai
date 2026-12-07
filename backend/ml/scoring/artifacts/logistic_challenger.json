@@ -1,0 +1,33 @@
+{
+  "disclaimer": "SYNTHETIC DATA ONLY. Metrics describe the documented simulation, not real borrowers.",
+  "features": [
+    "cashflow_margin",
+    "debt_burden",
+    "savings_buffer",
+    "income_stability",
+    "payment_regularity",
+    "history_depth",
+    "cashflow_margin_missing",
+    "debt_burden_missing",
+    "savings_buffer_missing",
+    "income_stability_missing",
+    "payment_regularity_missing",
+    "history_depth_missing"
+  ],
+  "coefficients": {
+    "cashflow_margin": -2.686726,
+    "debt_burden": -2.766033,
+    "savings_buffer": -2.804023,
+    "income_stability": -1.74082,
+    "payment_regularity": -3.558412,
+    "history_depth": -0.393551,
+    "cashflow_margin_missing": -0.227387,
+    "debt_burden_missing": -0.227387,
+    "savings_buffer_missing": 0.573331,
+    "income_stability_missing": -0.436599,
+    "payment_regularity_missing": 0.208421,
+    "history_depth_missing": 0.0
+  },
+  "intercept": 5.406088,
+  "trained_on_seed": 20261205
+}

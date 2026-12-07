@@ -1,0 +1,352 @@
+{
+  "disclaimer": "SYNTHETIC DATA ONLY. Metrics describe the documented simulation, not real borrowers.",
+  "generated_at": "2026-12-05T14:27:41+00:00",
+  "engine_version": "grid-v2.0-expert-unvalidated",
+  "dataset": {
+    "rows": 20000,
+    "train": 14000,
+    "test": 6000,
+    "seed": 20261205,
+    "default_rate": 0.1341
+  },
+  "coverage": {
+    "scored_share_test": 0.9813
+  },
+  "models": {
+    "rules_engine": {
+      "auc": 0.9221,
+      "gini": 0.8442,
+      "ks": 0.6878,
+      "brier": 0.0664,
+      "calibration_deciles": [
+        {
+          "predicted": 0.0009,
+          "observed": 0.0034,
+          "n": 589
+        },
+        {
+          "predicted": 0.0039,
+          "observed": 0.0,
+          "n": 589
+        },
+        {
+          "predicted": 0.0073,
+          "observed": 0.0017,
+          "n": 589
+        },
+        {
+          "predicted": 0.0137,
+          "observed": 0.0119,
+          "n": 588
+        },
+        {
+          "predicted": 0.0215,
+          "observed": 0.0204,
+          "n": 589
+        },
+        {
+          "predicted": 0.0427,
+          "observed": 0.0458,
+          "n": 589
+        },
+        {
+          "predicted": 0.075,
+          "observed": 0.0697,
+          "n": 588
+        },
+        {
+          "predicted": 0.1675,
+          "observed": 0.1528,
+          "n": 589
+        },
+        {
+          "predicted": 0.3279,
+          "observed": 0.3056,
+          "n": 589
+        },
+        {
+          "predicted": 0.723,
+          "observed": 0.7216,
+          "n": 589
+        }
+      ]
+    },
+    "logistic_regression": {
+      "auc": 0.9271,
+      "gini": 0.8542,
+      "ks": 0.6943,
+      "brier": 0.0643,
+      "calibration_deciles": [
+        {
+          "predicted": 0.0017,
+          "observed": 0.0,
+          "n": 600
+        },
+        {
+          "predicted": 0.0047,
+          "observed": 0.0,
+          "n": 600
+        },
+        {
+          "predicted": 0.0086,
+          "observed": 0.0067,
+          "n": 600
+        },
+        {
+          "predicted": 0.0144,
+          "observed": 0.0083,
+          "n": 600
+        },
+        {
+          "predicted": 0.0242,
+          "observed": 0.0133,
+          "n": 600
+        },
+        {
+          "predicted": 0.0417,
+          "observed": 0.0433,
+          "n": 600
+        },
+        {
+          "predicted": 0.0767,
+          "observed": 0.07,
+          "n": 600
+        },
+        {
+          "predicted": 0.1512,
+          "observed": 0.15,
+          "n": 600
+        },
+        {
+          "predicted": 0.3344,
+          "observed": 0.3083,
+          "n": 600
+        },
+        {
+          "predicted": 0.7442,
+          "observed": 0.7417,
+          "n": 600
+        }
+      ]
+    },
+    "xgboost_monotone": {
+      "auc": 0.9277,
+      "gini": 0.8554,
+      "ks": 0.7019,
+      "brier": 0.064,
+      "calibration_deciles": [
+        {
+          "predicted": 0.001,
+          "observed": 0.0,
+          "n": 600
+        },
+        {
+          "predicted": 0.0031,
+          "observed": 0.0017,
+          "n": 600
+        },
+        {
+          "predicted": 0.0062,
+          "observed": 0.0033,
+          "n": 600
+        },
+        {
+          "predicted": 0.0113,
+          "observed": 0.0083,
+          "n": 600
+        },
+        {
+          "predicted": 0.0199,
+          "observed": 0.0133,
+          "n": 600
+        },
+        {
+          "predicted": 0.0362,
+          "observed": 0.04,
+          "n": 600
+        },
+        {
+          "predicted": 0.0696,
+          "observed": 0.0783,
+          "n": 600
+        },
+        {
+          "predicted": 0.1452,
+          "observed": 0.14,
+          "n": 600
+        },
+        {
+          "predicted": 0.3399,
+          "observed": 0.3133,
+          "n": 600
+        },
+        {
+          "predicted": 0.7721,
+          "observed": 0.7433,
+          "n": 600
+        }
+      ]
+    }
+  },
+  "anti_gaming": {
+    "inflators_in_test": 890,
+    "inflator_default_rate": 0.1371,
+    "inflator_score_premium": 6.62,
+    "note": "Inflators gain points: declared-data fraud must be caught by alerts W8-W10, evidence-weighted confidence and human review, not by a blanket haircut."
+  },
+  "stability_psi_rules_train_vs_test": 0.0008,
+  "weights": {
+    "hand": {
+      "cashflow_margin": 24,
+      "debt_burden": 18,
+      "savings_buffer": 12,
+      "income_stability": 20,
+      "payment_regularity": 20,
+      "history_depth": 6
+    },
+    "learned_from_logistic": {
+      "cashflow_margin": 19.3,
+      "debt_burden": 19.8,
+      "savings_buffer": 20.1,
+      "income_stability": 12.5,
+      "payment_regularity": 25.5,
+      "history_depth": 2.8
+    }
+  },
+  "statistical_scorecard": {
+    "method": "WoE quantile bins + MISSING bin, IV >= 0.02, logistic, PDO=20, 600 pts at 50:1",
+    "information_value": {
+      "cashflow_margin": 1.8867,
+      "payment_regularity": 1.583,
+      "debt_burden": 1.025,
+      "savings_buffer": 0.5198,
+      "income_stability": 0.0558,
+      "history_months": 0.0092,
+      "history_transactions": 0.0081
+    },
+    "kept_characteristics": [
+      "cashflow_margin",
+      "debt_burden",
+      "savings_buffer",
+      "income_stability",
+      "payment_regularity"
+    ],
+    "coefficients_all_positive": true,
+    "test_metrics": {
+      "auc": 0.9182,
+      "gini": 0.8364,
+      "ks": 0.6842
+    },
+    "points_table": {
+      "cashflow_margin": {
+        "(0.524, inf]": 159.6,
+        "(-inf, 0.126]": 78.8,
+        "(0.394, 0.524]": 137.1,
+        "(0.275, 0.394]": 126.4,
+        "(0.126, 0.275]": 110.5,
+        "MISSING": 107.6
+      },
+      "debt_burden": {
+        "(-inf, 0.156]": 123.9,
+        "(0.156, inf]": 79.6,
+        "MISSING": 107.6
+      },
+      "savings_buffer": {
+        "(0.714, 1.293]": 119.6,
+        "(0.164, 0.387]": 99.2,
+        "(-inf, 0.164]": 93.3,
+        "MISSING": 109.9,
+        "(1.293, inf]": 145.9,
+        "(0.387, 0.714]": 108.7
+      },
+      "income_stability": {
+        "(0.751, 0.836]": 108.4,
+        "(0.89, 0.935]": 116.2,
+        "(0.836, 0.89]": 113.6,
+        "(-inf, 0.751]": 89.1,
+        "MISSING": 106.0,
+        "(0.935, inf]": 120.4
+      },
+      "payment_regularity": {
+        "(-inf, 0.625]": 75.7,
+        "(0.726, 0.8]": 124.5,
+        "(0.874, inf]": 174.0,
+        "(0.625, 0.726]": 104.2,
+        "MISSING": 106.8,
+        "(0.8, 0.874]": 145.6
+      }
+    }
+  },
+  "shap_xgboost_mean_abs": {
+    "cashflow_margin": 1.0188,
+    "payment_regularity": 0.9416,
+    "debt_burden": 0.6964,
+    "savings_buffer": 0.4996,
+    "income_stability": 0.3335,
+    "history_depth": 0.1443,
+    "income_stability_missing": 0.0396,
+    "cashflow_margin_missing": 0.0251,
+    "savings_buffer_missing": 0.0185,
+    "payment_regularity_missing": 0.0097,
+    "debt_burden_missing": 0.0081,
+    "history_depth_missing": 0.0
+  },
+  "fairness_rules_engine": {
+    "gender": {
+      "groups": {
+        "F": {
+          "n": 2696,
+          "observed_default_rate": 0.1328,
+          "mean_score": 65.41,
+          "favorable_rate": 0.6816,
+          "auc": 0.9137
+        },
+        "M": {
+          "n": 3304,
+          "observed_default_rate": 0.1353,
+          "mean_score": 64.8,
+          "favorable_rate": 0.671,
+          "auc": 0.929
+        }
+      },
+      "disparate_impact_ratio": 0.9844,
+      "passes_four_fifths_rule": true
+    },
+    "region": {
+      "groups": {
+        "rural": {
+          "n": 2111,
+          "observed_default_rate": 0.1293,
+          "mean_score": 65.37,
+          "favorable_rate": 0.6846,
+          "auc": 0.9145
+        },
+        "urbain": {
+          "n": 3889,
+          "observed_default_rate": 0.1368,
+          "mean_score": 64.91,
+          "favorable_rate": 0.671,
+          "auc": 0.9262
+        }
+      },
+      "disparate_impact_ratio": 0.9801,
+      "passes_four_fifths_rule": true
+    }
+  },
+  "ablation_evidence_rules": {
+    "current_engine": {
+      "auc": 0.9221,
+      "mean_score_gap_men_minus_women": -0.61,
+      "disparate_impact_gender": 0.9844,
+      "disparate_impact_region": 0.98,
+      "inflator_score_premium": 6.62
+    },
+    "current_plus_haircut_0_8": {
+      "auc": 0.9165,
+      "mean_score_gap_men_minus_women": -0.02,
+      "disparate_impact_gender": 0.9878,
+      "disparate_impact_region": 0.9988,
+      "inflator_score_premium": 8.33
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+ "user_id": "10000000-0000-4000-8000-000000000001",
+ "generated_at": "2026-12-05T10:00:00Z",
+ "source": "fixture",
+ "is_mock": true,
+ "_note": "CONTRACT FIXTURE (fictitious): April not observed (gap, never zero), August observed with zero income.",
+ "months": [
+  {
+   "month": "2026-01",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-02",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-03",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-04",
+   "status": "NOT_OBSERVED",
+   "income_millimes": null,
+   "transaction_count": 0
+  },
+  {
+   "month": "2026-05",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-06",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-07",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-08",
+   "status": "COMPLETE",
+   "income_millimes": 0,
+   "transaction_count": 0
+  },
+  {
+   "month": "2026-09",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-10",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  },
+  {
+   "month": "2026-11",
+   "status": "COMPLETE",
+   "income_millimes": 900000,
+   "transaction_count": 5
+  }
+ ]
+}
