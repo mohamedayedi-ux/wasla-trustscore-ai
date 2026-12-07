@@ -2,7 +2,7 @@
 
 Score de crédit **explicable** et **adapté aux revenus saisonniers**, pour les micro-entrepreneurs tunisiens sans historique bancaire.
 
-**Hackathon FinAll (Tunisie, décembre 2026) · équipe FINBRIDGE AI · finaliste parmi 45 équipes**
+**Hackathon FinAll · Esprit School of Business (ESB), Tunisie, décembre 2026 · équipe FINBRIDGE AI · finaliste**
 
 `Python` · `FastAPI` · `Pydantic` · `scikit-learn` · `XGBoost` · `SHAP` · `pytest`
 
@@ -113,4 +113,4 @@ Toutes les personnes, tous les montants et tous les dossiers visibles dans les c
 
 ### In English
 
-TrustScore AI is the explainable credit-scoring module of **Wasla**, a financial-inclusion platform built by team FINBRIDGE AI at the FinAll hackathon (Tunisia, December 2026). The team was a **finalist among 45 teams**. The module scores micro-entrepreneurs without a banking history on 6 transparent criteria. It handles seasonal income and the Islamic calendar. It never counts missing data as zero and refuses to score when fewer than 4 criteria are known. It never decides alone: a human partner agent always makes the decision. On 20,000 synthetic profiles, the expert grid reaches AUC 0.922, close to logistic regression (0.927) and monotone XGBoost (0.928). These figures validate the method only, not real-world performance.
+TrustScore AI is the explainable credit-scoring module of **Wasla**, a financial-inclusion platform built by team FINBRIDGE AI at the FinAll hackathon, held at Esprit School of Business (ESB) in Tunisia in December 2026. The team was a **finalist**. The module scores micro-entrepreneurs without a banking history on 6 transparent criteria. It handles seasonal income and the Islamic calendar. It never counts missing data as zero and refuses to score when fewer than 4 criteria are known. It never decides alone: a human partner agent always makes the decision. On 20,000 synthetic profiles, the expert grid reaches AUC 0.922, close to logistic regression (0.927) and monotone XGBoost (0.928). These figures validate the method only, not real-world performance.
